@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LS Solutions ERP+PDV — Sistema para Restaurantes e Delivery</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080a0e;
+  --bg2: #0f1118;
+  --card: #131720;
+  --border: #1e2333;
+  --accent: #f97316;
+  --accent2: #fb923c;
+  --text: #f0f2f8;
+  --text2: #8892aa;
+  --text3: #404860;
+  --green: #22c55e;
+  --blue: #3b82f6;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--text); font-family:'Outfit',sans-serif; overflow-x:hidden; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+
+/* ═══ NAV ═══ */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  padding:0 5vw; height:64px;
+  display:flex; align-items:center; justify-content:space-between;
+  background:rgba(8,10,14,0.85); backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.nav-logo { font-family:'Syne',sans-serif; font-size:20px; font-weight:800; letter-spacing:1px; }
+.nav-logo span { color:var(--accent); }
+.nav-links { display:flex; gap:32px; }
+.nav-links a { color:var(--text2); text-decoration:none; font-size:14px; font-weight:500; transition:color .15s; }
+.nav-links a:hover { color:var(--text); }
+.nav-cta {
+  background:var(--accent); color:#fff; padding:9px 22px;
+  border-radius:8px; text-decoration:none; font-size:14px; font-weight:600;
+  transition:all .2s; font-family:'Syne',sans-serif;
+}
+.nav-cta:hover { background:var(--accent2); transform:translateY(-1px); }
+
+/* ═══ HERO ═══ */
+#hero {
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  padding:80px 5vw 60px; position:relative; overflow:hidden;
+}
+.hero-grid {
+  position:absolute; inset:0;
+  background-image:linear-gradient(rgba(249,115,22,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(249,115,22,0.035) 1px, transparent 1px);
+  background-size:50px 50px;
+}
+.hero-glow {
+  position:absolute; width:700px; height:700px;
+  background:radial-gradient(circle, rgba(249,115,22,0.11) 0%, transparent 65%);
+  top:50%; left:50%; transform:translate(-50%,-55%);
+  pointer-events:none;
+}
+.hero-glow2 {
+  position:absolute; width:400px; height:400px;
+  background:radial-gradient(circle, rgba(59,130,246,0.07) 0%, transparent 65%);
+  bottom:0; right:5%;
+}
+.hero-inner { position:relative; max-width:760px; text-align:center; }
+.hero-tag {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(249,115,22,0.1); border:1px solid rgba(249,115,22,0.25);
+  color:var(--accent); padding:6px 16px; border-radius:30px;
+  font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase;
+  margin-bottom:28px; animation:fadeInUp .5s .1s both;
+}
+.hero-tag::before { content:'●'; font-size:8px; animation:blink 1.5s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero-h1 {
+  font-family:'Syne',sans-serif; font-size:clamp(42px,6vw,76px);
+  font-weight:800; line-height:1.05; letter-spacing:-1.5px;
+  margin-bottom:24px; animation:fadeInUp .5s .2s both;
+}
+.hero-h1 .hl { color:var(--accent); position:relative; }
+.hero-h1 .hl::after {
+  content:''; position:absolute; bottom:-4px; left:0; right:0; height:3px;
+  background:var(--accent); border-radius:2px; opacity:0.5;
+}
+.hero-sub {
+  font-size:18px; color:var(--text2); line-height:1.7; max-width:560px;
+  margin:0 auto 36px; animation:fadeInUp .5s .3s both;
+}
+.hero-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; animation:fadeInUp .5s .4s both; }
+.btn-hero-main {
+  background:var(--accent); color:#fff; padding:15px 32px;
+  border-radius:10px; text-decoration:none;
+  font-family:'Syne',sans-serif; font-size:16px; font-weight:700;
+  transition:all .2s; display:inline-flex; align-items:center; gap:8px;
+  box-shadow:0 0 30px rgba(249,115,22,0.25);
+}
+.btn-hero-main:hover { background:var(--accent2); transform:translateY(-2px); box-shadow:0 8px 40px rgba(249,115,22,0.35); }
+.btn-hero-sec {
+  background:transparent; color:var(--text); padding:15px 32px;
+  border-radius:10px; text-decoration:none; border:1px solid var(--border);
+  font-size:15px; font-weight:500; transition:all .2s;
+  display:inline-flex; align-items:center; gap:8px;
+}
+.btn-hero-sec:hover { border-color:var(--accent); color:var(--accent); }
+
+.hero-stats {
+  display:flex; gap:40px; justify-content:center; margin-top:56px;
+  padding-top:40px; border-top:1px solid var(--border);
+  animation:fadeInUp .5s .5s both;
+}
+.hero-stat-val { font-family:'Syne',sans-serif; font-size:32px; font-weight:800; color:var(--accent); }
+.hero-stat-label { font-size:12px; color:var(--text3); margin-top:2px; text-transform:uppercase; letter-spacing:0.8px; }
+
+@keyframes fadeInUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+/* ═══ SECTION BASE ═══ */
+section { padding:90px 5vw; }
+.section-tag { font-size:11px; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:2px; margin-bottom:12px; }
+.section-h2 { font-family:'Syne',sans-serif; font-size:clamp(28px,4vw,44px); font-weight:800; line-height:1.15; letter-spacing:-0.5px; margin-bottom:16px; }
+.section-h2 span { color:var(--accent); }
+.section-sub { font-size:16px; color:var(--text2); line-height:1.7; max-width:520px; }
+
+/* ═══ PARA QUEM ═══ */
+#para-quem { background:var(--bg2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.para-quem-inner { max-width:1100px; margin:0 auto; }
+.para-quem-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:14px; margin-top:48px; }
+.pq-card {
+  background:var(--card); border:1px solid var(--border); border-radius:14px;
+  padding:24px 20px; text-align:center; transition:all .2s; cursor:default;
+}
+.pq-card:hover { border-color:var(--accent); transform:translateY(-3px); }
+.pq-icon { font-size:32px; margin-bottom:10px; }
+.pq-name { font-family:'Syne',sans-serif; font-size:14px; font-weight:700; color:var(--text); }
+
+/* ═══ FUNCIONALIDADES ═══ */
+#funcionalidades { max-width:1100px; margin:0 auto; }
+.func-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:52px; }
+.func-card {
+  background:var(--card); border:1px solid var(--border); border-radius:16px;
+  padding:28px; transition:all .25s; position:relative; overflow:hidden;
+}
+.func-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg, var(--accent), transparent);
+  opacity:0; transition:opacity .25s;
+}
+.func-card:hover { border-color:rgba(249,115,22,0.3); transform:translateY(-4px); }
+.func-card:hover::before { opacity:1; }
+.func-icon {
+  width:48px; height:48px; border-radius:12px; display:flex;
+  align-items:center; justify-content:center; font-size:22px;
+  margin-bottom:16px; border:1px solid var(--border);
+}
+.func-title { font-family:'Syne',sans-serif; font-size:17px; font-weight:700; margin-bottom:8px; }
+.func-desc { font-size:13px; color:var(--text2); line-height:1.7; }
+.func-list { list-style:none; margin-top:12px; }
+.func-list li { font-size:12px; color:var(--text2); padding:3px 0; display:flex; align-items:center; gap:7px; }
+.func-list li::before { content:'→'; color:var(--accent); font-size:11px; flex-shrink:0; }
+
+/* ═══ COMO FUNCIONA ═══ */
+#como-funciona { background:var(--bg2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.cf-inner { max-width:900px; margin:0 auto; text-align:center; }
+.steps { display:flex; gap:0; margin-top:56px; position:relative; }
+.steps::before {
+  content:''; position:absolute; top:28px; left:10%; right:10%; height:2px;
+  background:linear-gradient(90deg, var(--accent), rgba(249,115,22,0.1));
+}
+.step { flex:1; display:flex; flex-direction:column; align-items:center; gap:16px; position:relative; }
+.step-num {
+  width:56px; height:56px; border-radius:50%; background:var(--accent);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Syne',sans-serif; font-size:20px; font-weight:800; color:#fff;
+  position:relative; z-index:1;
+  box-shadow:0 0 0 6px rgba(249,115,22,0.12);
+}
+.step-icon { font-size:24px; }
+.step-title { font-family:'Syne',sans-serif; font-size:14px; font-weight:700; }
+.step-desc { font-size:12px; color:var(--text2); line-height:1.6; padding:0 12px; }
+
+/* ═══ INTEGRAÇÕES ═══ */
+#integracoes { max-width:900px; margin:0 auto; text-align:center; }
+.integ-grid { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:44px; }
+.integ-badge {
+  background:var(--card); border:1px solid var(--border); border-radius:40px;
+  padding:10px 20px; font-size:14px; font-weight:600; display:flex;
+  align-items:center; gap:8px; transition:all .2s;
+}
+.integ-badge:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
+
+/* ═══ PREÇOS ═══ */
+#precos { max-width:1000px; margin:0 auto; text-align:center; }
+.pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:52px; }
+.price-card {
+  background:var(--card); border:1px solid var(--border); border-radius:20px;
+  padding:32px 28px; position:relative; transition:all .25s;
+}
+.price-card.featured {
+  border-color:var(--accent); background:#14101a;
+  transform:scale(1.03);
+  box-shadow:0 0 60px rgba(249,115,22,0.12);
+}
+.price-badge {
+  position:absolute; top:-12px; left:50%; transform:translateX(-50%);
+  background:var(--accent); color:#fff; padding:4px 16px; border-radius:20px;
+  font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+  font-family:'Syne',sans-serif; white-space:nowrap;
+}
+.price-name { font-family:'Syne',sans-serif; font-size:16px; font-weight:700; color:var(--text2); text-transform:uppercase; letter-spacing:1px; margin-bottom:20px; }
+.price-val { font-family:'Syne',sans-serif; font-size:48px; font-weight:800; color:var(--text); line-height:1; }
+.price-val sub { font-size:18px; font-weight:500; color:var(--text2); vertical-align:baseline; }
+.price-val sup { font-size:22px; font-weight:700; color:var(--accent); }
+.price-period { font-size:13px; color:var(--text3); margin-top:6px; margin-bottom:28px; }
+.price-features { list-style:none; text-align:left; margin-bottom:28px; }
+.price-features li { font-size:13px; color:var(--text2); padding:7px 0; border-bottom:1px solid rgba(255,255,255,0.04); display:flex; gap:10px; align-items:center; }
+.price-features li::before { content:'✓'; color:var(--green); font-weight:700; flex-shrink:0; }
+.price-features li.no { color:var(--text3); }
+.price-features li.no::before { content:'✗'; color:var(--text3); }
+.btn-price {
+  display:block; width:100%; padding:13px; border-radius:10px;
+  font-family:'Syne',sans-serif; font-size:15px; font-weight:700;
+  text-align:center; text-decoration:none; transition:all .2s; cursor:pointer; border:none;
+}
+.btn-price-main { background:var(--accent); color:#fff; }
+.btn-price-main:hover { background:var(--accent2); transform:translateY(-1px); }
+.btn-price-outline { background:transparent; color:var(--text); border:1px solid var(--border); }
+.btn-price-outline:hover { border-color:var(--accent); color:var(--accent); }
+
+/* ═══ GARANTIA ═══ */
+.guarantee {
+  max-width:700px; margin:56px auto 0; text-align:center;
+  background:rgba(34,197,94,0.06); border:1px solid rgba(34,197,94,0.2);
+  border-radius:16px; padding:28px;
+}
+.guarantee-icon { font-size:36px; margin-bottom:12px; }
+.guarantee h3 { font-family:'Syne',sans-serif; font-size:20px; font-weight:800; color:var(--green); margin-bottom:8px; }
+.guarantee p { font-size:14px; color:var(--text2); line-height:1.7; }
+
+/* ═══ FAQ ═══ */
+#faq { max-width:720px; margin:0 auto; }
+.faq-list { margin-top:48px; }
+.faq-item { border-bottom:1px solid var(--border); }
+.faq-q {
+  width:100%; background:none; border:none; color:var(--text);
+  font-family:'Syne',sans-serif; font-size:16px; font-weight:600;
+  padding:20px 0; cursor:pointer; display:flex; align-items:center;
+  justify-content:space-between; gap:16px; text-align:left;
+  transition:color .15s;
+}
+.faq-q:hover { color:var(--accent); }
+.faq-arrow { font-size:18px; color:var(--accent); transition:transform .2s; flex-shrink:0; }
+.faq-a { font-size:14px; color:var(--text2); line-height:1.8; padding-bottom:20px; display:none; }
+.faq-item.open .faq-a { display:block; }
+.faq-item.open .faq-arrow { transform:rotate(45deg); }
+
+/* ═══ CTA FINAL ═══ */
+#cta-final {
+  background:var(--bg2); border-top:1px solid var(--border);
+  text-align:center; padding:100px 5vw;
+}
+.cta-inner { max-width:640px; margin:0 auto; }
+.cta-h2 { font-family:'Syne',sans-serif; font-size:clamp(32px,5vw,52px); font-weight:800; line-height:1.1; letter-spacing:-1px; margin-bottom:16px; }
+.cta-sub { font-size:16px; color:var(--text2); margin-bottom:36px; line-height:1.7; }
+.cta-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.whatsapp-btn {
+  background:#25d366; color:#fff; padding:15px 32px;
+  border-radius:10px; text-decoration:none; font-family:'Syne',sans-serif;
+  font-size:16px; font-weight:700; transition:all .2s;
+  display:inline-flex; align-items:center; gap:10px;
+}
+.whatsapp-btn:hover { filter:brightness(1.1); transform:translateY(-2px); }
+
+/* ═══ FOOTER ═══ */
+footer {
+  background:var(--bg); border-top:1px solid var(--border);
+  padding:40px 5vw; display:flex; align-items:center;
+  justify-content:space-between; flex-wrap:wrap; gap:16px;
+}
+.footer-brand { font-family:'Syne',sans-serif; font-size:16px; font-weight:800; }
+.footer-brand span { color:var(--accent); }
+.footer-links { display:flex; gap:24px; }
+.footer-links a { color:var(--text3); text-decoration:none; font-size:13px; transition:color .15s; }
+.footer-links a:hover { color:var(--text2); }
+.footer-copy { font-size:12px; color:var(--text3); }
+
+/* Animate on scroll */
+.reveal { opacity:0; transform:translateY(30px); transition:opacity .6s ease, transform .6s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ═══ PIX MODAL ═══ */
+#pix-modal {
+  display:none; position:fixed; inset:0; z-index:999;
+  background:rgba(0,0,0,0.75); backdrop-filter:blur(8px);
+  align-items:center; justify-content:center;
+}
+#pix-modal.show { display:flex; }
+.pix-box {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:20px; padding:36px; width:460px; max-width:92vw;
+  animation:fadeInUp .3s ease; position:relative;
+}
+.pix-close {
+  position:absolute; top:16px; right:16px; background:none; border:none;
+  color:var(--text3); font-size:22px; cursor:pointer; line-height:1;
+  transition:color .15s;
+}
+.pix-close:hover { color:var(--text); }
+.pix-logo-row {
+  display:flex; align-items:center; gap:12px; margin-bottom:24px;
+}
+.pix-logo {
+  width:48px; height:48px; border-radius:12px;
+  background:linear-gradient(135deg,#00b4d8,#0096c7);
+  display:flex; align-items:center; justify-content:center;
+  font-size:24px; font-weight:800; color:#fff;
+  font-family:'Syne',sans-serif;
+}
+.pix-mp-badge {
+  background:rgba(0,158,227,0.1); border:1px solid rgba(0,158,227,0.25);
+  color:#00b4d8; padding:4px 12px; border-radius:20px;
+  font-size:11px; font-weight:700; letter-spacing:0.5px;
+}
+.pix-plan-name {
+  font-family:'Syne',sans-serif; font-size:22px; font-weight:800;
+  color:var(--text); margin-bottom:4px;
+}
+.pix-plan-price {
+  font-family:'Syne',sans-serif; font-size:36px; font-weight:800;
+  color:var(--accent); line-height:1; margin-bottom:20px;
+}
+.pix-plan-price span { font-size:16px; font-weight:500; color:var(--text2); }
+.pix-step {
+  background:var(--bg2); border:1px solid var(--border); border-radius:12px;
+  padding:16px; margin-bottom:10px; display:flex; align-items:flex-start; gap:14px;
+}
+.pix-step-num {
+  width:28px; height:28px; border-radius:50%; background:var(--accent);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  font-family:'Syne',sans-serif; font-size:13px; font-weight:800; color:#fff;
+}
+.pix-step-title { font-size:13px; font-weight:600; color:var(--text); margin-bottom:2px; }
+.pix-step-desc { font-size:12px; color:var(--text2); line-height:1.5; }
+.pix-key-box {
+  background:var(--bg); border:2px dashed rgba(249,115,22,0.4);
+  border-radius:10px; padding:14px 16px; margin:4px 0;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.pix-key {
+  font-family:'Syne',sans-serif; font-size:20px; font-weight:800;
+  color:var(--accent); letter-spacing:1px;
+}
+.pix-key-type { font-size:10px; color:var(--text3); text-transform:uppercase; letter-spacing:1px; margin-top:2px; }
+.btn-copy {
+  background:var(--accent); color:#fff; border:none; border-radius:8px;
+  padding:8px 14px; font-size:12px; font-weight:700; cursor:pointer;
+  font-family:'Syne',sans-serif; letter-spacing:0.5px; transition:all .15s;
+  white-space:nowrap;
+}
+.btn-copy:hover { background:var(--accent2); }
+.btn-copy.copied { background:var(--green); }
+.pix-divider { border:none; border-top:1px solid var(--border); margin:16px 0; }
+.pix-confirm-btn {
+  width:100%; padding:14px; background:#25d366; color:#fff; border:none;
+  border-radius:10px; font-family:'Syne',sans-serif; font-size:16px;
+  font-weight:700; cursor:pointer; transition:all .2s;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+}
+.pix-confirm-btn:hover { filter:brightness(1.1); transform:translateY(-1px); }
+.pix-obs { font-size:11px; color:var(--text3); text-align:center; margin-top:10px; line-height:1.6; }
+
+/* ═══ PAGAMENTO INFO BAND ═══ */
+.pay-band {
+  background:var(--bg2); border-top:1px solid var(--border);
+  padding:18px 5vw; display:flex; align-items:center;
+  justify-content:center; gap:32px; flex-wrap:wrap;
+}
+.pay-item { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--text2); }
+.pay-icon { font-size:20px; }
+.pay-label { font-weight:600; color:var(--text); }
+.pay-sub { font-size:11px; color:var(--text3); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">LS <span>SOLUTIONS</span></div>
+  <div class="nav-links">
+    <a href="#funcionalidades">Funcionalidades</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#precos">Preços</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a href="#precos" class="nav-cta">Começar agora →</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">Sistema 100% local · Windows</div>
+    <h1 class="hero-h1">Gerencie seu restaurante<br>com <span class="hl">total controle</span></h1>
+    <p class="hero-sub">ERP + PDV completo para restaurantes, pizzarias, lanchonetes e dark kitchens. Pedidos, estoque, delivery e financeiro em um só lugar.</p>
+    <div class="hero-btns">
+      <a href="#precos" class="btn-hero-main">🚀 Adquirir licença</a>
+      <a href="#como-funciona" class="btn-hero-sec">▶ Ver como funciona</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-val">+500</div><div class="hero-stat-label">Clientes ativos</div></div>
+      <div><div class="hero-stat-val">R$2M+</div><div class="hero-stat-label">Gerenciado/mês</div></div>
+      <div><div class="hero-stat-val">99.9%</div><div class="hero-stat-label">Uptime garantido</div></div>
+      <div><div class="hero-stat-val">4.9★</div><div class="hero-stat-label">Avaliação média</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section id="para-quem">
+  <div class="para-quem-inner">
+    <div class="section-tag">Para quem é</div>
+    <h2 class="section-h2">Feito para <span>qualquer</span> tipo de negócio food</h2>
+    <p class="section-sub">Do restaurante tradicional ao dark kitchen moderno, o LS Solutions se adapta ao seu modelo de negócio.</p>
+    <div class="para-quem-grid">
+      <div class="pq-card reveal"><div class="pq-icon">🍕</div><div class="pq-name">Pizzaria</div></div>
+      <div class="pq-card reveal"><div class="pq-icon">🍔</div><div class="pq-name">Lanchonete</div></div>
+      <div class="pq-card reveal"><div class="pq-icon">🍽️</div><div class="pq-name">Restaurante</div></div>
+      <div class="pq-card reveal"><div class="pq-icon">🥡</div><div class="pq-name">Dark Kitchen</div></div>
+      <div class="pq-card reveal"><div class="pq-icon">🛵</div><div class="pq-name">Delivery Próprio</div></div>
+      <div class="pq-card reveal"><div class="pq-icon">🧁</div><div class="pq-name">Confeitaria</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNCIONALIDADES -->
+<section>
+  <div id="funcionalidades" style="max-width:1100px;margin:0 auto;">
+    <div class="section-tag">Funcionalidades</div>
+    <h2 class="section-h2">Tudo que você precisa,<br><span>em uma única tela</span></h2>
+    <div class="func-grid">
+      <div class="func-card reveal">
+        <div class="func-icon" style="background:rgba(249,115,22,0.1)">🍔</div>
+        <div class="func-title">Gestão de Pedidos</div>
+        <div class="func-desc">Centralize pedidos de todos os canais em uma só tela. Nada se perde.</div>
+        <ul class="func-list">
+          <li>iFood integrado</li>
+          <li>WhatsApp Business</li>
+          <li>Site próprio</li>
+          <li>Balcão e telefone</li>
+        </ul>
+      </div>
+      <div class="func-card reveal">
+        <div class="func-icon" style="background:rgba(59,130,246,0.1)">🖥️</div>
+        <div class="func-title">PDV — Frente de Caixa</div>
+        <div class="func-desc">Venda no balcão com agilidade. Interface rápida e intuitiva para operadores.</div>
+        <ul class="func-list">
+          <li>Comanda digital</li>
+          <li>Controle de mesas</li>
+          <li>Impressão automática</li>
+          <li>Múltiplas formas de pagamento</li>
+        </ul>
+      </div>
+      <div class="func-card reveal">
+        <div class="func-icon" style="background:rgba(34,197,94,0.1)">💰</div>
+        <div class="func-title">Financeiro Completo</div>
+        <div class="func-desc">Do caixa diário ao DRE mensal. Controle total das finanças do seu negócio.</div>
+        <ul class="func-list">
+          <li>Fluxo de caixa</li>
+          <li>Contas a pagar/receber</li>
+          <li>Relatórios e DRE</li>
+          <li>Múltiplos meios de pgto</li>
+        </ul>
+      </div>
+      <div class="func-card reveal">
+        <div class="func-icon" style="background:rgba(234,179,8,0.1)">📦</div>
+        <div class="func-title">Controle de Estoque</div>
+        <div class="func-desc">Nunca mais fique sem ingrediente. O sistema desconta automaticamente a cada venda.</div>
+        <ul class="func-list">
+          <li>Ficha técnica dos produtos</li>
+          <li>Desconto automático</li>
+          <li>Alerta de estoque baixo</li>
+          <li>Relatório de consumo</li>
+        </ul>
+      </div>
+      <div class="func-card reveal">
+        <div class="func-icon" style="background:rgba(168,85,247,0.1)">🛵</div>
+        <div class="func-title">Gestão de Delivery</div>
+        <div class="func-desc">Controle seus motoboys, rotas e tempos de entrega em tempo real.</div>
+        <ul class="func-list">
+          <li>Painel de motoboys</li>
+          <li>Roteirização automática</li>
+          <li>Tempo de entrega</li>
+          <li>Taxa por zona</li>
+        </ul>
+      </div>
+      <div class="func-card reveal">
+        <div class="func-icon" style="background:rgba(249,115,22,0.1)">📊</div>
+        <div class="func-title">Relatórios e BI</div>
+        <div class="func-desc">Tome decisões com dados reais. Vendas, produtos, horários de pico e muito mais.</div>
+        <ul class="func-list">
+          <li>Vendas por período</li>
+          <li>Produtos mais vendidos</li>
+          <li>Horários de pico</li>
+          <li>Ticket médio por canal</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="cf-inner">
+    <div class="section-tag">Como funciona</div>
+    <h2 class="section-h2">Do pedido à entrega,<br><span>tudo automático</span></h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <div class="step-icon">📱</div>
+        <div class="step-title">Cliente faz pedido</div>
+        <div class="step-desc">iFood, WhatsApp, site ou balcão</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <div class="step-icon">🔔</div>
+        <div class="step-title">Entra no sistema</div>
+        <div class="step-desc">Notificação instantânea no PDV</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <div class="step-icon">👨‍🍳</div>
+        <div class="step-title">Vai para cozinha</div>
+        <div class="step-desc">Comanda impressa automaticamente</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">4</div>
+        <div class="step-icon">🛵</div>
+        <div class="step-title">Saiu para entrega</div>
+        <div class="step-desc">Motoboy alocado e rastreado</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">5</div>
+        <div class="step-icon">✅</div>
+        <div class="step-title">Concluído</div>
+        <div class="step-desc">Estoque e caixa atualizados</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRAÇÕES -->
+<section>
+  <div id="integracoes">
+    <div class="section-tag">Integrações</div>
+    <h2 class="section-h2">Conecta com o que você<br><span>já usa</span></h2>
+    <div class="integ-grid">
+      <div class="integ-badge reveal">🛵 iFood</div>
+      <div class="integ-badge reveal">💬 WhatsApp Business</div>
+      <div class="integ-badge reveal">📱 Cardápio Digital</div>
+      <div class="integ-badge reveal">🧾 Nota Fiscal (NFe/NFCe)</div>
+      <div class="integ-badge reveal">💳 Mercado Pago</div>
+      <div class="integ-badge reveal">💰 Asaas</div>
+      <div class="integ-badge reveal">🖨 Impressoras Térmicas</div>
+      <div class="integ-badge reveal">📊 Google Planilhas</div>
+    </div>
+  </div>
+</section>
+
+<!-- PREÇOS -->
+<section id="precos" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div style="max-width:1000px;margin:0 auto;text-align:center">
+    <div class="section-tag">Planos e Preços</div>
+    <h2 class="section-h2">Escolha o plano ideal<br>para seu <span>negócio</span></h2>
+    <p class="section-sub" style="margin:0 auto">Licença por máquina, renovação mensal. Cancele quando quiser.</p>
+    <div class="pricing-grid" style="margin-top:52px">
+      <!-- BÁSICO -->
+      <div class="price-card reveal">
+        <div class="price-name">Básico</div>
+        <div class="price-val"><sup>R$</sup>97</div>
+        <div class="price-period">por mês · 1 terminal</div>
+        <ul class="price-features">
+          <li>PDV completo</li>
+          <li>Gestão de pedidos</li>
+          <li>Controle de estoque</li>
+          <li>Financeiro básico</li>
+          <li class="no">Delivery e motoboys</li>
+          <li class="no">Integração iFood</li>
+          <li class="no">Relatórios avançados</li>
+        </ul>
+        <a href="#" class="btn-price btn-price-outline" onclick="openPix('Básico','97');return false;">💳 Pagar com PIX</a>
+      </div>
+      <!-- PROFISSIONAL -->
+      <div class="price-card featured reveal">
+        <div class="price-badge">MAIS POPULAR</div>
+        <div class="price-name">Profissional</div>
+        <div class="price-val"><sup>R$</sup>197</div>
+        <div class="price-period">por mês · 2 terminais</div>
+        <ul class="price-features">
+          <li>Tudo do Básico</li>
+          <li>Delivery e motoboys</li>
+          <li>Integração iFood</li>
+          <li>Relatórios avançados</li>
+          <li>Integração WhatsApp</li>
+          <li>Suporte prioritário</li>
+          <li class="no">Terminais ilimitados</li>
+        </ul>
+        <a href="#" class="btn-price btn-price-main" onclick="openPix('Profissional','197');return false;">💳 Pagar com PIX</a>
+      </div>
+      <!-- PREMIUM -->
+      <div class="price-card reveal">
+        <div class="price-name">Premium</div>
+        <div class="price-val"><sup>R$</sup>297</div>
+        <div class="price-period">por mês · ilimitado</div>
+        <ul class="price-features">
+          <li>Tudo do Pro</li>
+          <li>Terminais ilimitados</li>
+          <li>Multi-unidades</li>
+          <li>API e webhooks</li>
+          <li>Suporte 24/7</li>
+          <li>Onboarding dedicado</li>
+          <li>Customizações</li>
+        </ul>
+        <a href="#" class="btn-price btn-price-outline" onclick="openPix('Premium','297');return false;">💳 Pagar com PIX</a>
+      </div>
+    </div>
+
+    <!-- GARANTIA -->
+    <div class="guarantee reveal">
+      <div class="guarantee-icon">🛡️</div>
+      <h3>Garantia de 7 dias</h3>
+      <p>Se em 7 dias você não ficar satisfeito com o sistema, devolvemos 100% do valor pago. Sem perguntas, sem burocracia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BANDA DE PAGAMENTO -->
+<div class="pay-band">
+  <div class="pay-item">
+    <div class="pay-icon">🔵</div>
+    <div>
+      <div class="pay-label">PIX — Mercado Pago</div>
+      <div class="pay-sub">Pagamento único aceito</div>
+    </div>
+  </div>
+  <div class="pay-item">
+    <div class="pay-icon">⚡</div>
+    <div>
+      <div class="pay-label">Liberação imediata</div>
+      <div class="pay-sub">Chave enviada após confirmação</div>
+    </div>
+  </div>
+  <div class="pay-item">
+    <div class="pay-icon">🔒</div>
+    <div>
+      <div class="pay-label">100% seguro</div>
+      <div class="pay-sub">Transação protegida pelo Mercado Pago</div>
+    </div>
+  </div>
+  <div class="pay-item">
+    <div class="pay-icon">🛡️</div>
+    <div>
+      <div class="pay-label">Garantia de 7 dias</div>
+      <div class="pay-sub">Reembolso total se não gostar</div>
+    </div>
+  </div>
+</div>
+<section>
+  <div id="faq">
+    <div class="section-tag" style="text-align:center">Dúvidas frequentes</div>
+    <h2 class="section-h2" style="text-align:center">Perguntas <span>frequentes</span></h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">O sistema funciona sem internet? <span class="faq-arrow">+</span></button>
+        <div class="faq-a">Sim! O sistema roda 100% offline no Windows. A internet só é necessária para validação da licença (uma vez a cada 3 dias) e para integrações como iFood e WhatsApp.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Como recebo o sistema após a compra? <span class="faq-arrow">+</span></button>
+        <div class="faq-a">Após a confirmação do pagamento, você recebe por e-mail o instalador .exe e sua chave de licença exclusiva. A instalação leva menos de 5 minutos.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Posso instalar em mais de uma máquina? <span class="faq-arrow">+</span></button>
+        <div class="faq-a">Cada licença é vinculada a uma máquina. No plano Profissional você tem 2 licenças e no Premium ilimitadas. Se precisar transferir para outro computador, basta solicitar ao suporte.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">O que acontece se eu não renovar? <span class="faq-arrow">+</span></button>
+        <div class="faq-a">O sistema bloqueia automaticamente no vencimento. Seus dados ficam salvos no computador. Ao renovar, tudo volta normalmente sem perda de informações.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Tem suporte técnico? <span class="faq-arrow">+</span></button>
+        <div class="faq-a">Sim! Oferecemos suporte por WhatsApp em horário comercial para todos os planos. O plano Premium inclui suporte 24/7 e onboarding dedicado com instalação assistida.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Funciona com impressora térmica? <span class="faq-arrow">+</span></button>
+        <div class="faq-a">Sim! O sistema é compatível com as principais impressoras térmicas do mercado (Bematech, Epson, Daruma, Elgin). A configuração é simples e guiada.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta-final">
+  <div class="cta-inner">
+    <h2 class="cta-h2">Pronto para organizar<br>seu restaurante?</h2>
+    <p class="cta-sub">Junte-se a mais de 500 estabelecimentos que já usam o LS Solutions para vender mais e trabalhar menos.</p>
+    <div class="cta-btns">
+      <a href="#" class="whatsapp-btn" onclick="contactWhatsApp('geral','');return false;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        (64) 99665-4731 — WhatsApp
+      </a>
+      <a href="#precos" class="btn-hero-sec">Ver planos →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">LS <span>SOLUTIONS</span></div>
+  <div class="footer-links">
+    <a href="#funcionalidades">Funcionalidades</a>
+    <a href="#precos">Preços</a>
+    <a href="#faq">FAQ</a>
+    <a href="#" onclick="contactWhatsApp('suporte','');return false;">Suporte</a>
+  </div>
+  <div class="footer-copy">© 2025 LS Solutions · (64) 99665-4731</div>
+</footer>
+
+<!-- PIX MODAL -->
+<div id="pix-modal" onclick="if(event.target===this)closePix()">
+  <div class="pix-box">
+    <button class="pix-close" onclick="closePix()">×</button>
+    <div class="pix-logo-row">
+      <div class="pix-logo">🔵</div>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700">Pagamento via PIX</div>
+        <div class="pix-mp-badge">Mercado Pago</div>
+      </div>
+    </div>
+
+    <div class="pix-plan-name" id="modal-plan-name">Plano Profissional</div>
+    <div class="pix-plan-price" id="modal-plan-price">R$ 197 <span>/mês</span></div>
+
+    <div class="pix-step">
+      <div class="pix-step-num">1</div>
+      <div>
+        <div class="pix-step-title">Copie a chave PIX abaixo</div>
+        <div class="pix-key-box">
+          <div>
+            <div class="pix-key">64996654731</div>
+            <div class="pix-key-type">Celular · Mercado Pago</div>
+          </div>
+          <button class="btn-copy" id="btn-copy" onclick="copyPix()">Copiar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pix-step">
+      <div class="pix-step-num">2</div>
+      <div>
+        <div class="pix-step-title">Faça o pagamento no seu banco</div>
+        <div class="pix-step-desc">Abra o app do seu banco → PIX → Pagar → Cole a chave → Confirme o valor do plano escolhido</div>
+      </div>
+    </div>
+
+    <div class="pix-step">
+      <div class="pix-step-num">3</div>
+      <div>
+        <div class="pix-step-title">Envie o comprovante pelo WhatsApp</div>
+        <div class="pix-step-desc">Após pagar, envie o comprovante para <strong style="color:var(--text)">(64) 99665-4731</strong>. Sua licença será gerada em minutos.</div>
+      </div>
+    </div>
+
+    <hr class="pix-divider">
+
+    <button class="pix-confirm-btn" onclick="sendComprovante()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Enviar comprovante pelo WhatsApp
+    </button>
+    <div class="pix-obs">Após enviar o comprovante, você recebe a chave de licença por WhatsApp em até 10 minutos · Horário comercial</div>
+  </div>
+</div>
+
+<script>
+// FAQ toggle
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  item.classList.toggle('open');
+}
+
+const WA_NUMBER = '5564996654731';
+let currentPlan = '', currentPrice = '';
+
+// WhatsApp contact
+function contactWhatsApp(plano, preco) {
+  const msg = (plano === 'geral' || plano === 'suporte')
+    ? 'Olá! Tenho interesse no sistema LS Solutions ERP+PDV. Podem me passar mais informações?'
+    : `Olá! Acabei de fazer o PIX do plano *${plano}* (R$${preco}/mês). Segue o comprovante!`;
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// PIX Modal
+function openPix(plano, preco) {
+  currentPlan = plano; currentPrice = preco;
+  document.getElementById('modal-plan-name').textContent = 'Plano ' + plano;
+  document.getElementById('modal-plan-price').innerHTML = 'R$ ' + preco + ' <span>/mês</span>';
+  document.getElementById('btn-copy').textContent = 'Copiar';
+  document.getElementById('btn-copy').classList.remove('copied');
+  document.getElementById('pix-modal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closePix() {
+  document.getElementById('pix-modal').classList.remove('show');
+  document.body.style.overflow = '';
+}
+function copyPix() {
+  navigator.clipboard.writeText('64996654731').then(() => {
+    const btn = document.getElementById('btn-copy');
+    btn.textContent = '✓ Copiado!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('copied'); }, 2500);
+  });
+}
+function sendComprovante() {
+  const msg = `Olá! Realizei o pagamento PIX do plano *${currentPlan}* (R$${currentPrice}/mês). Segue o comprovante!`;
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Nav shadow
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.boxShadow = window.scrollY > 20 ? '0 4px 30px rgba(0,0,0,0.4)' : 'none';
+});
+
+// ESC fecha modal
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closePix(); });
+</script>
+</body>
+</html>
